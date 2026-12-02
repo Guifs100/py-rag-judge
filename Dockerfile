@@ -1,6 +1,5 @@
 FROM python:3.12-slim
 
-# Evita geração de arquivos .pyc e força logs em tempo real no terminal
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 

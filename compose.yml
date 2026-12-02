@@ -8,6 +8,7 @@ services:
       - chroma_data:/chroma/chroma
     environment:
       - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=False
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/v2/heartbeat"]
       interval: 10s
@@ -17,10 +18,12 @@ services:
   app:
     build: .
     container_name: rag_judge_app
+    stdin_open: true
+    tty: true
     env_file:
       - .env
     volumes:
-      - ./src:/app/src  # Hot-reload: alterações no código refletem sem rebuild
+      - ./src:/app/src
     depends_on:
       chromadb:
         condition: service_healthy
